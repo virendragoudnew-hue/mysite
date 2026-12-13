@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devendra Goud | Show Your Skills</title>
+<style>
+  :root { color-scheme: dark; --blue:#0a4cff; --glow:#2f7bff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { height:100%; background:#000; color:#fff; font-family:'Segoe UI',Helvetica,Arial,sans-serif; overflow-x:hidden; }
+
+  #intro { position:fixed; inset:0; z-index:10; background:#000; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center; transition:opacity 1.2s ease; }
+  #intro::before { content:""; position:absolute; inset:0; opacity:0;
+    background:radial-gradient(circle at 50% 50%, #0a4cff 0%, #04174d 45%, #000 100%);
+    animation:blue 2.2s ease 1.2s forwards; }
+  @keyframes blue { to { opacity:1; } }
+  #intro h1 { position:relative; font-size:clamp(2.4rem,9vw,5rem); font-weight:300; letter-spacing:.35em;
+    text-transform:uppercase; opacity:0; animation:fade 1.8s ease 3.4s forwards; padding-left:.35em; }
+  #intro p { position:relative; margin-top:1.2rem; font-size:.85rem; letter-spacing:.3em; opacity:0;
+    animation:fade 1.8s ease 4.4s forwards; }
+  @keyframes fade { to { opacity:1; } }
+  #skip { position:absolute; bottom:24px; font-size:.7rem; letter-spacing:.2em; color:#ffffff88; z-index:2; }
+  #intro.hide { opacity:0; pointer-events:none; }
+
+  #site { min-height:100%; opacity:0; transition:opacity 1.5s ease; padding:48px 20px 60px;
+    background:
+      radial-gradient(ellipse at 50% -10%, #0a3cc8aa 0%, transparent 60%),
+      radial-gradient(ellipse at 50% 120%, #0a3cc855 0%, transparent 60%), #000;
+    display:flex; flex-direction:column; align-items:center; }
+  #site.show { opacity:1; }
+  header { text-align:center; margin-bottom:40px; }
+  header h2 { font-size:clamp(1.8rem,7vw,3.2rem); font-weight:300; letter-spacing:.25em; text-transform:uppercase;
+    text-shadow:0 0 25px var(--glow); }
+  header span { display:block; margin-top:10px; font-size:.8rem; letter-spacing:.3em; color:#8fb3ff; }
+  .list { width:100%; max-width:480px; display:flex; flex-direction:column; gap:14px; }
+  .opt { display:flex; align-items:center; gap:16px; width:100%; padding:20px 22px; cursor:pointer;
+    color:#fff; text-decoration:none; font-size:1.15rem; letter-spacing:.12em; text-transform:uppercase;
+    background:linear-gradient(135deg,#0a0f24,#000); border:1px solid #1b3fa8; border-radius:14px;
+    transition:transform .25s, box-shadow .25s, border-color .25s; }
+  .opt b { color:var(--glow); font-weight:600; font-size:1.3rem; min-width:1.4em; }
+  .opt:hover,.opt:active { transform:translateY(-3px) scale(1.02); border-color:var(--glow);
+    box-shadow:0 0 25px #0a4cffaa, inset 0 0 18px #0a4cff44; }
+  footer { margin-top:36px; font-size:.75rem; letter-spacing:.2em; color:#ffffff77; text-align:center; }
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <h1>Welcome</h1>
+  <p>Devendra Goud</p>
+  <div id="skip">TAP TO SKIP</div>
+</div>
+
+<main id="site">
+  <header>
+    <h2>Show Your Skills</h2>
+    <span>CHOOSE &amp; DM ME ON INSTAGRAM</span>
+  </header>
+  <div class="list">
+    <a class="opt" data-ig><b>1</b>Painting</a>
+    <a class="opt" data-ig><b>2</b>Dance</a>
+    <a class="opt" data-ig><b>3</b>Editor</a>
+    <a class="opt" data-ig><b>4</b>Actor</a>
+    <a class="opt" data-ig><b>5</b>Influencer</a>
+  </div>
+  <footer>© Devendra Goud</footer>
+</main>
+
+<script>
+  // ====== SIRF YAHAN APNA INSTAGRAM USERNAME DAALO (@ ke bina) ======
+  var INSTAGRAM_USERNAME = "@virendra_goud__";
+  // =================================================================
+
+  var dmLink = "https://ig.me/m/" + INSTAGRAM_USERNAME;
+  document.querySelectorAll("[data-ig]").forEach(function(a){
+    a.href = dmLink; a.target = "_blank"; a.rel = "noopener";
+  });
+
+  var intro = document.getElementById("intro");
+  var site = document.getElementById("site");
+  var done = false;
+  function openSite(){
+    if (done) return; done = true;
+    intro.classList.add("hide");
+    site.classList.add("show");
+  }
+  setTimeout(openSite, 7500);
+  intro.addEventListener("click", openSite);
+</script>
+</body>
+</html>
